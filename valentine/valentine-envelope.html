@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+.card {
+    background:white;
+    color:#e63946;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    animation: fade 1s ease;
+}
+
+button {
+    margin:10px;
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:#e63946;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover {
+    transform:scale(1.1);
+}
+
+@keyframes fade {
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.heart {
+    position:absolute;
+    font-size:20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from{transform:translateY(-10vh);}
+    to{transform:translateY(110vh);}
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="step1">
+    <h2>Hai 💖</h2>
+    <p>Ada pesan spesial buat hanna❤️</p>
+    <button onclick="next1()">Buka</button>
+</div>
+
+<div class="card" id="step2" style="display:none">
+    <h2>Happy Valentine ❤️</h2>
+    <p>Kamu orang yang sangat spesial ✨</p>
+    <button onclick="next2()">Lanjut</button>
+</div>
+
+<div class="card" id="step3" style="display:none">
+    <h2>Maukah kamu terus tersenyum hari ini? 😊</h2>
+    <button onclick="yes()">Yes 💕</button>
+    <button onclick="yes()">Love 💖</button>
+</div>
+
+<div class="card" id="final" style="display:none">
+    <h2>💌 Untuk My Love</h2>
+    <p>
+        Terima kasih sudah hadir dalam hidupku.  
+        Semoga hari Valentine ini membawa kebahagiaan untuk kita 🌹
+    </p>
+    <h3>Dari: Yang tercinta❤️</h3>
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9bceef.mp3">
+</audio>
+
+<script>
+function next1(){
+    document.getElementById("step1").style.display="none";
+    document.getElementById("step2").style.display="block";
+    document.getElementById("music").play();
+}
+
+function next2(){
+    document.getElementById("step2").style.display="none";
+    document.getElementById("step3").style.display="block";
+}
+
+function yes(){
+    document.getElementById("step3").style.display="none";
+    document.getElementById("final").style.display="block";
+    confetti();
+}
+
+function confetti(){
+    for(let i=0;i<50;i++){
+        const heart=document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML="❤";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),5000);
+    }
+}
+</script>
+
+</body>
+</html>
